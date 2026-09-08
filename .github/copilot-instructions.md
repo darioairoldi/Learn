@@ -72,7 +72,8 @@ The renderer is **NOT in this repository**. It lives in `diginsight/smartdocs` a
 - **Leftovers**: the `src/Learn.Web*` folders here are **stale build output only** (no source, git-ignored) — NEVER treat them as the renderer or try to build them
 - **Rendering**: Markdig renders Markdown → HTML on demand — no static output, no `docs/` publish, no build step
 - **Navigation**: built at runtime by `DynamicNavBuilder` (`/_nav` API) from the live content hierarchy — NOT a static file
-- **Folder metadata**: optional per-folder `metadata.yml` (`label`/`short`/`icon`/`order`/`hidden`/`topbar-hidden`/`topbar-align`) drives the sidebar and top bar
+- **Folder metadata**: optional per-folder `metadata.yml` (`label`/`short`/`icon`/`order`/`hidden`) drives the sidebar
+- **Top-bar keys are shell-dependent**: `topbar-hidden`/`topbar-align` only mean something in a shell that puts folder menus in the top bar. The reader-controlled shell has none — its top bar carries search and reader controls — so those keys are inert there. Keep the ones already written (they cost nothing and still apply to the classic shell), but do not add new ones and never rely on them to hide a folder — use `hidden`
 - **File order in the sidebar**: derived from the numeric filename prefix; `order:` in `metadata.yml` applies to **folders only** — reordering files means renaming them
 - **Top YAML in articles is renderer frontmatter** (title/author/date) — NEVER modify from validation prompts
 - **Observability**: Diginsight (server project only)

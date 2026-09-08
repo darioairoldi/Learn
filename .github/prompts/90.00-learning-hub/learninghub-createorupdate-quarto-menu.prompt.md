@@ -19,7 +19,7 @@ argument-hint: '(deprecated — navigation updates automatically; no action need
 
 - A menu item exists **because its folder/file exists** in the content source (filesystem or Azure Blob) — nothing to wire.
 - Ordering, labels, icons, and visibility come from the deterministic `NavRules` plus optional per-folder
-  `metadata.yml` (`label`/`short`/`icon`/`order`/`hidden`/`topbar-hidden`/`topbar-align`).
+  `metadata.yml` (`label`/`short`/`icon`/`order`/`hidden`).
 - Working artifacts stay out of the menu automatically: `_`/`.`-prefixed folders are skipped and
   `publish: false` files are excluded — no allow-list to maintain.
 

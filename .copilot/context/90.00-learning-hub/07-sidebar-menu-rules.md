@@ -27,7 +27,7 @@ rationales:
 
 **Referenced by**: 
 - `src/Diginsight.SmartDocs.Web/Navigation/DynamicNavBuilder.cs` and `src/Diginsight.SmartDocs.Web.Shared/Navigation/NavRules.cs` — implementation, in `diginsight/smartdocs`
-- Per-folder `metadata.yml` (label/short/icon/order/hidden/topbar-hidden/topbar-align overrides)
+- Per-folder `metadata.yml` (label/short/icon/order/hidden overrides; see the note on top-bar keys below)
 
 ---
 
@@ -221,7 +221,9 @@ Choose Bootstrap Icons semantically:
 2. Working/asset folders (`_`/`.`-prefixed, `images/`) are skipped; `publish: false` files are excluded.
 3. Each remaining folder/file becomes a menu item, its label derived via the **Title Resolution Order** above.
 4. Items are ordered deterministically (numeric ascending; news newest-first); `metadata.yml` `order:` overrides.
-5. `metadata.yml` supplies per-folder `label`/`short`/`icon`, and `hidden`/`topbar-hidden`/`topbar-align` control visibility and placement.
+5. `metadata.yml` supplies per-folder `label`/`short`/`icon`, and `hidden` controls visibility.
+
+**Top-bar keys**: `topbar-hidden` and `topbar-align` date from a shell that listed folder menus across the top bar. They only have an effect in such a shell; where the top bar carries search and reader controls instead, they do nothing. The ones already written stay (they are harmless, and still apply to the classic shell), but do not add new ones, and never use `topbar-hidden` to keep a folder out of sight — that is what `hidden` is for.
 
 Adding content = create the folder/file in the content source. It appears in the menu on the next request — no list to edit, no preview build, no commit to a navigation file.
 
