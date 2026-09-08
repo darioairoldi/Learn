@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+  <title id="title">Metadata-based freshness decision workflow</title>
+  <desc id="desc">A slide-style workflow showing detection, evidence assessment, proposal creation, and a metadata-based decision gate that routes safe changes to autonomous execution and risky changes to synchronous human review and validation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111d40"/><stop offset="1" stop-color="#263f78"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#06102b" flood-opacity=".3"/></filter>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#78d8e1"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#56b985"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#e45f84"/></marker>
+    <style>
+      .title{font:700 42px 'Segoe UI',sans-serif;fill:#fff}.subtitle{font:400 20px 'Segoe UI',sans-serif;fill:#c3d1ed}
+      .step{font:700 14px 'Segoe UI',sans-serif;fill:#10204a;letter-spacing:1px}.head{font:700 24px 'Segoe UI',sans-serif;fill:#10204a}
+      .body{font:400 17px 'Segoe UI',sans-serif;fill:#273a62}.small{font:400 15px 'Segoe UI',sans-serif;fill:#53698d}
+      .lanehead{font:700 22px 'Segoe UI',sans-serif;fill:#fff}.lane{font:400 17px 'Segoe UI',sans-serif;fill:#dce7fb}.footer{font:400 16px 'Segoe UI',sans-serif;fill:#bdcceb}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" rx="26" fill="url(#bg)"/>
+  <text x="72" y="76" class="title">A stale claim becomes a risk-routed proposal</text>
+  <text x="72" y="114" class="subtitle">Metadata and evidence determine whether the Hub acts autonomously or asks for human judgment.</text>
+
+  <!-- Evidence pipeline -->
+  <g filter="url(#shadow)">
+    <rect x="72" y="164" width="330" height="270" rx="18" fill="#f2f7ff"/>
+    <rect x="72" y="164" width="330" height="58" rx="18" fill="#efad3d"/><rect x="72" y="204" width="330" height="18" fill="#efad3d"/>
+    <text x="98" y="201" class="step">01  DETECT</text><text x="98" y="270" class="head">Freshness signal</text>
+    <text x="98" y="310" class="body">Validation is old or a source changed.</text><text x="98" y="340" class="body">A claim may no longer be current.</text>
+    <rect x="98" y="370" width="278" height="38" rx="9" fill="#fff3d7" stroke="#e2a33a" stroke-width="2"/><text x="114" y="395" class="small">Trigger: version drift + source update</text>
+
+    <rect x="430" y="164" width="330" height="270" rx="18" fill="#f2f7ff"/>
+    <rect x="430" y="164" width="330" height="58" rx="18" fill="#43b9c7"/><rect x="430" y="204" width="330" height="18" fill="#43b9c7"/>
+    <text x="456" y="201" class="step">02  ASSESS</text><text x="456" y="270" class="head">Evidence check</text>
+    <text x="456" y="310" class="body">Fetch current sources and compare claims.</text><text x="456" y="340" class="body">Check related content for conflicts.</text>
+    <rect x="456" y="370" width="278" height="38" rx="9" fill="#dcf5f1" stroke="#43b9c7" stroke-width="2"/><text x="472" y="395" class="small">Evidence: two current sources agree</text>
+
+    <rect x="788" y="164" width="330" height="270" rx="18" fill="#f2f7ff"/>
+    <rect x="788" y="164" width="330" height="58" rx="18" fill="#ee668b"/><rect x="788" y="204" width="330" height="18" fill="#ee668b"/>
+    <text x="814" y="201" class="step">03  PROPOSE</text><text x="814" y="270" class="head">Reviewable change</text>
+    <text x="814" y="310" class="body">Old claim, proposed claim, and sources.</text><text x="814" y="340" class="body">Goal and scope are checked first.</text>
+    <rect x="814" y="370" width="278" height="38" rx="9" fill="#ffe4ec" stroke="#e45f84" stroke-width="2"/><text x="830" y="395" class="small">Evidence + impact + confidence</text>
+  </g>
+  <line x1="410" y1="300" x2="420" y2="300" stroke="#78d8e1" stroke-width="6" marker-end="url(#cyan)"/>
+  <line x1="768" y1="300" x2="778" y2="300" stroke="#78d8e1" stroke-width="6" marker-end="url(#cyan)"/>
+
+  <!-- Decision gate -->
+  <rect x="1160" y="164" width="368" height="270" rx="18" fill="#dff4e8" stroke="#56b985" stroke-width="3" filter="url(#shadow)"/>
+  <text x="1190" y="201" class="step">04  DECIDE</text><text x="1190" y="270" class="head">Metadata-based risk gate</text>
+  <text x="1190" y="310" class="body">Read goal, scope, boundaries, and rationale.</text><text x="1190" y="340" class="body">Combine risk, evidence, confidence, and reversibility.</text>
+  <rect x="1190" y="370" width="308" height="38" rx="9" fill="#c6ecd7" stroke="#56b985" stroke-width="2"/><text x="1206" y="395" class="small">Most safe changes → autonomous</text>
+
+  <!-- Split lanes -->
+  <path d="M1280 434 V478 H620 V516" fill="none" stroke="#56b985" stroke-width="6" marker-end="url(#green)"/>
+  <path d="M1192 434 V720 H980 V748" fill="none" stroke="#e45f84" stroke-width="3" marker-end="url(#red)"/>
+  <text x="660" y="466" class="small" fill="#56b985">frequent default route: metadata permits autonomous action</text>
+  <text x="1000" y="706" class="small" fill="#e45f84">exceptional route: human interaction + validation</text>
+
+  <rect x="72" y="516" width="1096" height="224" rx="18" fill="#164d39" stroke="#56b985" stroke-width="3" filter="url(#shadow)"/>
+  <text x="106" y="570" class="lanehead">AUTONOMOUS EXECUTION</text>
+  <text x="106" y="612" class="lane">Metadata permits the change and evidence meets the declared threshold.</text>
+  <text x="106" y="648" class="lane">Apply from a pre-change snapshot, validate the result, and record the outcome.</text>
+  <text x="106" y="684" class="lane">Examples: metadata refresh, verified version update, valid link repair.</text>
+
+  <rect x="72" y="748" width="1096" height="92" rx="18" fill="#5a2037" stroke="#e45f84" stroke-width="3" filter="url(#shadow)"/>
+  <text x="106" y="786" class="lanehead">SYNCHRONOUS HUMAN INTERACTION + VALIDATION</text>
+  <text x="106" y="816" class="lane">High impact, low confidence, boundary conflict, or strategic change.</text>
+
+  <rect x="1200" y="516" width="328" height="324" rx="18" fill="#f2f7ff" filter="url(#shadow)"/>
+  <rect x="1200" y="516" width="328" height="58" rx="18" fill="#6f80a8"/><rect x="1200" y="556" width="328" height="18" fill="#6f80a8"/>
+  <text x="1230" y="552" class="step">05  EXECUTE + ROLLBACK</text>
+  <text x="1230" y="618" class="head">One controlled finish</text>
+  <text x="1230" y="658" class="body">Both routes converge here.</text><text x="1230" y="690" class="body">Post-change validation confirms</text><text x="1230" y="716" class="body">the metadata contract still holds.</text>
+  <rect x="1230" y="752" width="268" height="68" rx="10" fill="#e8edf8" stroke="#6f80a8" stroke-width="2"/>
+  <text x="1248" y="780" class="small">If validation fails</text><text x="1248" y="806" class="body">rollback to the snapshot</text>
+  <path d="M1168 612 H1188" fill="none" stroke="#56b985" stroke-width="7" marker-end="url(#green)"/>
+  <path d="M1168 794 H1188" fill="none" stroke="#e45f84" stroke-width="3" marker-end="url(#red)"/>
+</svg>

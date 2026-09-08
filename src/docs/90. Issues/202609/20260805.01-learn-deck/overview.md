@@ -49,10 +49,13 @@ next quarter is invisible today, because search only finds what you already thou
 ![alt text](images/001.02-conference-scraping.png)
 
 
-Learning Hub was built to close exactly that loop. Instead of a place where information is filed, it is a
-**cycle**: information is gathered from wherever you decide it lives, kept in a store you control, developed
-rather than stored, argued with rather than absorbed — and then continuously watched, so that when the world
-moves the Hub notices, proposes the correction, and waits for your approval before touching anything.
+Learning Hub was built to close exactly that loop. Instead of a place where information is merely filed, it is
+a **cycle**: information is discovered and analyzed according to your criteria, priorities, and subjects of
+interest; sources are identified, verified, and classified for reliability and relevance; claims are analyzed,
+cross-checked, and reviewed; and the resulting knowledge is kept in a store you control. There it is
+**developed** rather than merely **stored**, connected to related knowledge, and challenged rather than
+absorbed — then continuously watched, so that when the world moves the Hub notices, proposes a correction,
+and waits for your approval before applying it.
 
 `learning-hub-architecture.png`
 ![Learning Hub architecture: data sources feed a governed knowledge corpus, while metadata and prompt-engineering artifacts guide the self-update loops.](../../../../../06.00-idea/00.00-learning-hub/00-learning-hub/images/001.01-learning-hub-architecture.png)
@@ -70,11 +73,17 @@ Learn information is:
 - self-investigated for logical developments, new connections, and opportunities to think further ahead
 - self-improved through feedback, corrections, and human guidance
 
+### Your knowledge, your hubs
+
+Your knowledge can be developed across public and private hubs that you control. Each hub can be protected,
+scoped to specific subjects, and connected to other hubs according to your rules. A public hub maintains only
+verified information that is permitted for publication. Private sources can inform investigation and review,
+but the source material itself is read in place and is never copied into or retained in the public repository.
 
 
 ## 🎯 The problem we set out to solve
 
-Six failures shaped the design, and each one is difficult to see while it is happening.
+Seven familiar problems shaped the design, and each one is easy to experience but difficult to see as a system failure.
 
 1. **Information is consumed once and lost.** A ninety-minute conference session sits in personal storage,
    watched once, never developed. A newsletter is read and closed. The material was valuable, the effort was
@@ -82,23 +91,30 @@ Six failures shaped the design, and each one is difficult to see while it is hap
 2. **Knowledge remains scattered instead of becoming yours.** Notes, recordings, articles, and saved links
    remain separate items. They are not brought together so that you can understand them, develop them, and
    improve the ideas they contain.
-3. **Your knowledge has no deliberate home or boundary.** Public and private material often lives in separate
-   systems with different rules. You need knowledge hubs that you own, protect when necessary, scope to specific
-   subjects, and connect to one another according to your rules.
-4. **Knowledge ages silently.** Published content does not fail loudly. A stale article still renders, still
+3. **Knowledge ages silently.** Published content does not fail loudly. A stale article still renders, still
    ranks, still gets read. The reader experiences degradation as confusion, not as an error — so nobody
    raises a bug, and the correction never happens.
-5. **You cannot search for what you do not know.** The most expensive gaps are the ones you cannot name. A
+4. **Your knowledge has no deliberate home or boundary.** Public and private material often lives in separate
+   systems with incompatible rules. You need hubs that you own and can protect, scope to specific subjects, and connect to
+   one another according to your rules, so that knowledge can be understood, developed, and improved as a whole.
+5. **Private sources create a publication-boundary problem.** A public hub may need private recordings, internal
+   documents, or personal notes to investigate and verify a subject. But those sources must not be copied into,
+   or quietly retained by, the public repository. The public hub should maintain only the verified public
+   knowledge that is permitted to be published.
+6. **You cannot search for what you do not know.** The most expensive gaps are the ones you cannot name. A
    search box answers questions you already have; it never tells you which question you should have asked or
    where your current understanding could develop next.
-6. **Using AI quietly exports your judgement.** Every correction you make when a model is wrong is
-   accumulated judgement about what "good" means for you. By default that judgement flows outward, to
-   whoever owns the model, instead of compounding for you.
+7. **Your learning does not compound across AI sessions.** When an AI helps you, you provide corrections,
+   preferences, examples, and decisions that reveal how you judge quality and what matters to you. Most AI
+   tools use that interaction to answer the current request, then leave the accumulated understanding behind
+   or keep it inside a system you do not control. Your next session starts almost from scratch, so your
+   judgment does not steadily improve the way the system supports you.
 
-Learning Hub addresses all six: it gathers and develops information into knowledge that is yours, organizes it
-into protected or public hubs with subject scope and owner-defined connections, keeps it current and evidence-
-based, surfaces gaps and possible directions for further development, and keeps the judgement accumulated by
-the learning loop inside a trust boundary you control.
+Learning Hub addresses all seven: it discovers, verifies, and develops information into knowledge that is yours;
+organizes that knowledge into protected or public hubs with subject scope and owner-defined connections; uses
+private sources for investigation without retaining them in the public repository; keeps public knowledge
+current and evidence-based; surfaces gaps and possible directions for further development; and preserves the
+learning and judgment accumulated across sessions inside a trust boundary you control.
 
 ### How the solution works
 
@@ -106,8 +122,8 @@ the learning loop inside a trust boundary you control.
 
 The Hub runs five moves, and the fifth produces the first again.
 
-- **Gather** — reach your information wherever you decide it lives, in any medium, including what you did not know to look for.
-- **Keep** — nothing is read once and discarded; every worthwhile piece joins a store you control.
+- **Gather** — discover information from configured sources and according to your criteria, priorities, and subjects of interest, including what you did not know to look for.
+- **Keep** — verify and classify sources for reliability and relevance, cross-check claims, and preserve the resulting knowledge in a store you control.
 - **Enrich** — each piece is *developed*, not merely stored: analysed, connected to what you already know, checked for gaps and stale facts.
 - **Learn in context** — the AI pushes back on weak claims, opens lines you had not considered, and hands your gaps back as the next question.
 - **Think ahead** — fresh information becomes implications *for you*, and your knowledge gaps surface before they bite.
@@ -117,20 +133,30 @@ leaves you with a better question than the one you started with.
 
 #### Any source, any medium — wherever you decide it lives
 
-Content enters through one general pipeline rather than a bespoke connector per source: feeds and newsletters,
-conference and event material, meetings and talks, papers and vendor documentation, non-text material such as
-recordings and diagrams, and your own notes and corrections. None of these is a special case.
+The Hub searches and monitors many kinds of content sources according to the interests, subjects, criteria,
+and priorities you define. It can follow feeds and newsletters, conference and event material, meetings and
+talks, papers and vendor documentation, non-text material such as recordings and diagrams, and your own notes
+and corrections. Instead of treating each source as a separate workflow, the Hub evaluates every source using
+the same questions: Is it relevant to your interests? Is it reliable? Has it changed? Does it add something
+new to what you already know? It then extracts and cross-checks the useful claims and routes the reviewed
+knowledge into the appropriate hub.
 
-The **conference and event channel** is the flagship, and it is fully exercised: session catalogs are
-discovered, transcripts and slides are ingested, summaries and deep analyses are generated, and navigation is
+The **conference and event channel** is a flagship, and it is fully exercised: session catalogs are
+discovered, transcripts and slides are analyzed, summaries and deep analyses are generated, and navigation is
 wired automatically. The repository currently holds **286 governed session documents** across Build 2026,
-Ignite 2025, and Build 2025 — produced by that pipeline, not by hand.
+Ignite 2025, and Build 2025 — produced by that pipeline, not by hand. The same analysis pattern can be applied
+to other source types, including feeds and newsletters, academic articles and research papers, YouTube and
+other provider-hosted videos, podcasts, and recorded talks. Each source can be discovered, evaluated for
+relevance and reliability, analyzed for claims and insights, cross-checked against related sources, and turned
+into connected, reviewable knowledge.
 
-Crucially, **non-public material is read in place**. Private recordings, internal decks, and personal notes
-are resolved from an access-controlled mirror and never copied into the public repository. The Hub can learn
-from material it is not allowed to publish.
+Crucially, **non-public material is not kept in the public hub**. Private recordings, internal decks, and
+personal notes are read in place from an access-controlled source, then used to investigate, verify, challenge,
+and develop understanding. Only information that is verified and permitted for publication is maintained in the
+public repository. The Hub can learn from material it is not allowed to publish without exposing or retaining
+that source material in the public corpus.
 
-`events-ingestion.png`
+![Event ingestion pipeline: the Learning Hub discovers sessions, prioritizes them according to user interests, analyzes source material, creates governed knowledge, and publishes it through the live hub.](images/events-ingestion.svg)
 
 #### Detect → Assess → Propose → Execute — under human governance
 
@@ -143,16 +169,43 @@ The heart of the system is a portable maintenance loop with a **risk-calibrated 
 | **Human approval required** | High impact or medium confidence | Rule and behaviour changes, scope expansion, external adoption |
 | **Human-only** | Architectural or strategic | Vision, principles, and threshold changes |
 
-The gap between **Propose** and **Execute** is where governance lives. When the loop finds that a claim has
-been superseded, it does not quietly rewrite a page you stopped watching — it produces a proposal, cites the
-trigger, the assessment, and the evidence, and stops.
+The gap between **Propose** and **Execute** is where governance lives. The flow is designed to manage change
+risk while maximizing the safe autonomous actions the system can take. When the loop finds that a claim has
+been superseded, it does not quietly rewrite a page you stopped watching. It produces a proposal, cites the
+trigger, the assessment, and the evidence, and then stops when human judgment is required.
 
-What the loop is permitted to change is **declared, not assumed**. Every governed artifact carries its own
-`goal`, `scope`, `boundaries`, and prioritised `principles` in metadata; every change is validated against
-that contract before it applies and reconciled after. Nothing applies without a pre-change snapshot and a
-one-operation rollback.
+The amount of autonomy is governed by metadata associated with each document. A document's guiding `goal`,
+`scope`, `boundaries`, principles, and rationale define what the system is allowed to change, how much change
+it may accept without approval, and which changes must remain human decisions. Every proposed change is checked
+against that contract before it applies and reconciled after. Nothing applies without a pre-change snapshot and
+a one-operation rollback.
 
-`freshness-proposal.png`
+#### Metadata-based risk evaluation and content development
+
+Metadata is the control plane for content development. It tells the engine what a piece of content is, what it
+is meant to achieve, which subject and quality model apply, how much change it may accept autonomously, and
+which rules must never be violated. The engine does not infer these decisions from a folder name or make them
+up during a model response.
+
+Each content unit declares or inherits its **domain**, **goal**, **scope**, **boundaries**, **principles**,
+quality tier, applicable dimensions, authoritative sources, and autonomy threshold. The engine uses that
+contract to evaluate the proposed work and its risk before choosing what happens next:
+
+| Stage | What the content-development process does | Decision it makes |
+|---|---|---|
+| **Research** | Finds relevant sources, injects domain expertise, and verifies claims against authoritative evidence. | Is the proposed knowledge relevant, reliable, and sufficiently supported? |
+| **Validation** | Checks the content against its declared quality model and dependencies. For articles, this includes verification, reliability, readability, understandability, and currency. | Which dimensions pass, need deeper assessment, or fail? |
+| **Risk evaluation** | Classifies the change by reader impact, dependency or blast radius, confidence, reversibility, and metadata boundaries. | May the change proceed autonomously, require notification, require approval, or remain human-only? |
+| **Building** | Applies only the approved, scoped correction, while preserving deliberate editorial choices and recording the evidence. | Does the result still satisfy the content contract after the change? |
+
+This creates a **risk-calibrated content-development loop** rather than an indiscriminate auto-editing loop.
+Cheap deterministic checks run first. More expensive model reasoning runs only when the trigger and metadata
+require it. A broken link can be repaired with a narrow, reversible change; a factual update requires source
+verification; a change to article scope, a series structure, a prompt-engineering rule, or a governing principle
+requires human review. The engine then validates the result again and records the outcome so future thresholds
+can improve from evidence, including rejected proposals.
+
+![Freshness proposal workflow: the metadata risk gate sends frequent safe changes through a thick green autonomous route and exceptional risky changes through a thin red human-interaction route.](images/freshness-proposal-v2.svg)
 
 #### One engine, many streams
 
@@ -189,7 +242,7 @@ labelled *emerging*, and reasoning-derived conclusions are labelled as such and 
 
 #### Live delivery, with no build step
 
-Content is delivered by **Diginsight SmartDocs**, a fully dynamic Markdown renderer: Markdown becomes HTML at
+Content is delivered by **Diginsight SmartDocs**, a **hyperscale**, **dynamic** Markdown renderer: Markdown becomes HTML at
 request time, navigation is built at runtime from the live content hierarchy, and there is **no build step and
 no static output**. A file that lands is live on the next request. Publishing collapses to *"make the Markdown
 available."*
@@ -199,7 +252,7 @@ nothing to regenerate.
 
 ### Key capabilities
 
-- **Multi-source, multi-medium ingestion** — feeds, events, meetings, papers, recordings, diagrams, and your own notes, through one pipeline.
+- **Multi-source, multi-medium ingestion** — feeds, events, meetings, papers, recordings, conferences sites analysis, diagrams, and your own notes.
 - **Conference and event pipeline** — catalog discovery through transcripts, summaries, deep analyses, and automatic navigation wiring.
 - **Governed Markdown** — a dual-metadata contract on every article: identity frontmatter plus validation tracking.
 - **Cost-stratified quality assessment** — Tier 0 deterministic, Tier 1 lightweight model, Tier 2 deep reasoning.
@@ -302,8 +355,8 @@ Own the loop, and the knowledge compounds. That is the whole idea.
 |---|---|---|
 | `learning-hub-architecture.png` | **Available** | [001.01-learning-hub-architecture.v1.png](../../../../../06.00-idea/00.00-learning-hub/00-learning-hub/images/001.01-learning-hub-architecture.v1.png) |
 | `learning-hub-live-site.png` | **Available** | [002.01-learning-hub-live-site.png](../../../../../06.00-idea/00.00-learning-hub/00-learning-hub/images/002.01-learning-hub-live-site.png) |
-| `events-ingestion.png` | **To capture** | A Build 2026 session folder in the sidebar next to a generated summary — shows the pipeline output at scale |
-| `freshness-proposal.png` | **To capture** | A staleness proposal awaiting approval — the pause between Propose and Execute |
+| `events-ingestion.svg` | **Available** | Event discovery, user-priority filtering, source analysis, governed knowledge creation, and live hub publication |
+| `freshness-proposal-v2.svg` | **Available** | Slide-style freshness workflow with a metadata risk gate, a large green autonomous lane, a smaller red human-interaction lane, and convergent rollback |
 | `gap-surfaced.png` | **To capture** | A surfaced knowledge gap next to the articles that produced it — no search box involved |
 
 The architecture diagram is the strongest single asset: it shows the three bands (storage, self-update logic,
