@@ -16,7 +16,8 @@ name: Deploy Learning Hub content to storage
 # Prerequisites (one-time):
 #   - The GitHub OIDC identity (AZURE_CLIENT_ID/TENANT/SUBSCRIPTION secrets) has the
 #     "Storage Blob Data Contributor" role on `digitoolstestmcstitn01` (to upload content).
-#   - Optional secret LEARN_WEB_INVALIDATE_KEY matches Content:InvalidateApiKey.
+#   - Secret LEARN_WEB_INVALIDATE_KEY matches the app setting Site__InvalidateApiKey. The app
+#     rejects the invalidation call with 401 when it does not, which now fails the run.
 
 on:
   push:
@@ -203,18 +204,49 @@ jobs:
           Write-Host "Synchronized $stage to $env:STORAGE_ACCOUNT/$env:STORAGE_CONTAINER"
 
       - name: Invalidate app cache
-        # Best-effort: flush the app's in-memory cache so new content is served immediately.
-        # Non-fatal if the endpoint is absent or gated.
-        continue-on-error: true
         shell: pwsh
+        env:
+          INVALIDATE_KEY: ${{ secrets.LEARN_WEB_INVALIDATE_KEY }}
         run: |
+          # The content is in storage by now, and this call is what makes it visible: the app watches
+          # nothing and rescans on no schedule, so until its cache is dropped it keeps serving the
+          # previous text - and keeps answering 200 for articles that have just been deleted.
+          #
+          # This step used to swallow every failure (continue-on-error plus a catch that only warned),
+          # which meant a publish that never reached the app still finished green. That is the one
+          # outcome worth preventing here, so failures are now reported and fail the run.
           $headers = @{}
-          $key = "${{ secrets.LEARN_WEB_INVALIDATE_KEY }}"
-          if ($key) { $headers["X-Invalidate-Key"] = $key }
-          try {
-            Invoke-WebRequest -Uri "https://$env:WEBAPP_HOSTNAME/_nav/invalidate" `
-              -Method POST -Headers $headers -TimeoutSec 30 -UseBasicParsing | Out-Null
-            Write-Host "App cache flushed"
-          } catch {
-            Write-Warning "Cache invalidation call failed: $($_.Exception.Message)"
+          if ($env:INVALIDATE_KEY) { $headers["X-Invalidate-Key"] = $env:INVALIDATE_KEY }
+
+          # A cold start or a transient gateway error can lose a single request, which is exactly the
+          # failure this step has to survive. An authentication failure is not transient, so it stops
+          # the loop immediately rather than burning four more attempts on the same answer.
+          $delays = @(5, 15, 30, 60)
+          for ($attempt = 0; $attempt -le $delays.Count; $attempt++) {
+            try {
+              $response = Invoke-WebRequest -Uri "https://$env:WEBAPP_HOSTNAME/_nav/invalidate" `
+                -Method POST -Headers $headers -TimeoutSec 60 -UseBasicParsing
+              # The endpoint answers with the navigation version it has just bumped. Reading that back
+              # separates "the app dropped its cache" from "something on the way answered 200" - and
+              # that second case is real: a build without this endpoint lets the request fall through
+              # to the SPA fallback, which cheerfully returns 200 and a page of HTML.
+              $version = ($response.Content | ConvertFrom-Json).version
+              if ($null -ne $version) {
+                Write-Host "App cache flushed (navigation version $version)"
+                exit 0
+              }
+              Write-Host "Attempt $($attempt + 1): answered 200 but carried no version; that was not the invalidation endpoint."
+            }
+            catch {
+              $status = [int]$_.Exception.Response.StatusCode
+              if ($status -eq 401) {
+                Write-Error "The app rejected the invalidation key (401). Set the repository secret LEARN_WEB_INVALIDATE_KEY to the same value as the app setting Site__InvalidateApiKey on $env:WEBAPP_HOSTNAME. The content is published, but the app will not show it until its cache is dropped."
+                exit 1
+              }
+              Write-Host "Attempt $($attempt + 1) failed: $($_.Exception.Message)"
+            }
+            if ($attempt -lt $delays.Count) { Start-Sleep -Seconds $delays[$attempt] }
           }
+
+          Write-Error "The app cache was not flushed after $($delays.Count + 1) attempts. The content is in storage, but the app keeps serving what it already had; re-running this step makes it visible."
+          exit 1
