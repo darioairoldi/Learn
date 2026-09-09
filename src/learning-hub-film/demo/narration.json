@@ -1,0 +1,142 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "note": "Keynote crescendo built on the canonical five-move loop: Gather, Keep, Enrich, Learn in context, Think ahead — named explicitly at the close so the structure of the film IS the structure of the product. One line of problem, immediate pivot to the goal, then acceleration from -12% to +17%, pulling back only for the landing. No volatile numbers: article and section counts change constantly, so the script speaks to scale and intent, never totals.",
+  "beats": [
+    {
+      "id": "problem",
+      "from": 0.0,
+      "to": 6.3,
+      "rate": "-12%",
+      "act": "open",
+      "ssml": "Every day<break time='300ms'/> you meet more than you can keep.<break time='700ms'/> So the goal was simple.",
+      "caption": "Every day you meet more than you can keep. So the goal was simple."
+    },
+    {
+      "id": "promise",
+      "from": 6.3,
+      "to": 15.4,
+      "rate": "-5%",
+      "act": "open",
+      "ssml": "Take everything you meet<break time='300ms'/> from any source you decide<break time='260ms'/> in any medium<break time='500ms'/> and turn it into living knowledge<break time='230ms'/> that is yours.",
+      "caption": "Take everything you meet - from any source you decide, in any medium - and turn it into living knowledge that is yours."
+    },
+    {
+      "id": "withyou",
+      "from": 15.4,
+      "to": 21.3,
+      "rate": "+1%",
+      "act": "open",
+      "ssml": "With an A I<break time='230ms'/> that thinks with you.<break time='540ms'/> Not for you.<break time='560ms'/> This is Learning Hub.",
+      "caption": "With an AI that thinks with you. Not for you. This is Learning Hub."
+    },
+    {
+      "id": "gather",
+      "from": 21.3,
+      "to": 30.7,
+      "rate": "+6%",
+      "act": "gather",
+      "ssml": "It starts with your sources.<break time='360ms'/> Feeds chosen for what you need.<break time='460ms'/> One dashboard.<break time='260ms'/> Filter by section<break time='190ms'/> by author<break time='190ms'/> by what matters to you.",
+      "caption": "It starts with your sources. Feeds chosen for what you need. One dashboard - filter by section, by author, by what matters to you."
+    },
+    {
+      "id": "conference",
+      "from": 30.7,
+      "to": 41.8,
+      "rate": "+8%",
+      "act": "gather",
+      "ssml": "An entire conference<break time='260ms'/> scraped<break time='180ms'/> and analysed<break time='180ms'/> for you.<break time='480ms'/> Every track.<break time='210ms'/> Every session.<break time='210ms'/> Hundreds of them.<break time='560ms'/> Not by you.<break time='480ms'/> For you.",
+      "caption": "An entire conference, scraped and analysed for you. Every track. Every session. Hundreds of them. Not by you. For you."
+    },
+    {
+      "id": "evidence",
+      "from": 41.8,
+      "to": 51.9,
+      "rate": "+10%",
+      "act": "keep",
+      "ssml": "Everything incoming is verified.<break time='170ms'/> Analysed.<break time='160ms'/> Contrasted.<break time='160ms'/> Compared.<break time='160ms'/> Integrated.<break time='460ms'/> And given evidence<break time='240ms'/> right where the claim is made.",
+      "caption": "Everything incoming is verified. Analysed. Contrasted. Compared. Integrated. And given evidence - right where the claim is made."
+    },
+    {
+      "id": "bold",
+      "from": 51.9,
+      "to": 56.9,
+      "rate": "+11%",
+      "act": "keep",
+      "ssml": "What is new<break time='220ms'/> arrives in bold.<break time='460ms'/> The moment it lands<break time='260ms'/> you are told.",
+      "caption": "What is new arrives in bold. The moment it lands, you are told."
+    },
+    {
+      "id": "subjects",
+      "from": 56.9,
+      "to": 68.6,
+      "rate": "+14%",
+      "act": "enrich",
+      "ssml": "Go deep in any subject.<break time='340ms'/> Technology.<break time='150ms'/> Art.<break time='150ms'/> Culture.<break time='150ms'/> Travel.<break time='400ms'/> The same machinery.<break time='400ms'/> Your notes.<break time='170ms'/> Your sources.<break time='170ms'/> Your photographs.",
+      "caption": "Go deep in any subject. Technology. Art. Culture. Travel. The same machinery. Your notes. Your sources. Your photographs."
+    },
+    {
+      "id": "selfloop",
+      "from": 68.6,
+      "to": 79.1,
+      "rate": "+15%",
+      "act": "enrich",
+      "ssml": "Then it keeps going.<break time='420ms'/> It checks itself for redundancy.<break time='230ms'/> Watches what has gone stale.<break time='230ms'/> Finds its own contradictions.<break time='230ms'/> Connects to what you know.<break time='400ms'/> And sees its own gaps.",
+      "caption": "Then it keeps going. It checks itself for redundancy. Watches what has gone stale. Finds its own contradictions. Connects to what you know. And sees its own gaps."
+    },
+    {
+      "id": "ideas",
+      "from": 79.1,
+      "to": 86.6,
+      "rate": "+15%",
+      "act": "learn",
+      "ssml": "Ideas are challenged<break time='220ms'/> and developed with you.<break time='460ms'/> Not answers handed down.<break time='420ms'/> The question<break time='240ms'/> you did not know to ask.",
+      "caption": "Ideas are challenged, and developed with you. Not answers handed down - the question you did not know to ask."
+    },
+    {
+      "id": "autonomy",
+      "from": 86.6,
+      "to": 97.7,
+      "rate": "+17%",
+      "act": "learn",
+      "ssml": "Change-risk analysis<break time='190ms'/> from folder and article metadata.<break time='420ms'/> Easy changes are autonomous.<break time='340ms'/> Relevant changes are developed together.<break time='460ms'/> All made evident.<break time='320ms'/> All in your control.",
+      "caption": "Change-risk analysis, from folder and article metadata. Easy changes are autonomous. Relevant changes are developed together. All made evident. All in your control."
+    },
+    {
+      "id": "notices",
+      "from": 97.7,
+      "to": 101.4,
+      "rate": "+17%",
+      "act": "ahead",
+      "ssml": "And when the world changes<break time='460ms'/> the Hub notices before you do.",
+      "caption": "And when the world changes, the Hub notices before you do."
+    },
+    {
+      "id": "yours",
+      "from": 101.4,
+      "to": 108.5,
+      "rate": "+17%",
+      "act": "ahead",
+      "ssml": "Completely yours.<break time='300ms'/> Public or private.<break time='300ms'/> One hub or many.<break time='420ms'/> Showing only<break time='200ms'/> what matters to you.",
+      "caption": "Completely yours. Public or private. One hub, or many - showing only what matters to you."
+    },
+    {
+      "id": "live",
+      "from": 108.5,
+      "to": 112.2,
+      "rate": "+16%",
+      "act": "ahead",
+      "ssml": "It renders live.<break time='320ms'/> No build.<break time='280ms'/> No wait.",
+      "caption": "It renders live. No build. No wait."
+    },
+    {
+      "id": "close",
+      "from": 112.2,
+      "to": 120,
+      "rate": "+14%",
+      "act": "close",
+      "ssml": "Gather.<break time='200ms'/> Keep.<break time='200ms'/> Enrich.<break time='200ms'/> Learn in context.<break time='200ms'/> Think ahead.<break time='480ms'/> Own the loop.",
+      "caption": "Gather. Keep. Enrich. Learn in context. Think ahead. Own the loop."
+    }
+  ]
+}

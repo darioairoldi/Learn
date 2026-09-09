@@ -1,0 +1,79 @@
+1
+00:00:04,000 --> 00:00:10,000
+Eleven hundred articles. None of them left to rot.
+
+2
+00:00:10,000 --> 00:00:17,000
+It starts wherever you decide — the feeds and channels you actually trust.
+
+3
+00:00:17,000 --> 00:00:23,000
+Catalogued, checked, and rated for what they're worth to you.
+
+4
+00:00:23,000 --> 00:00:29,000
+Then it ingests events, catching new material the moment it appears.
+
+5
+00:00:29,000 --> 00:00:34,000
+Thirty-eight sessions from one conference track. None written by hand.
+
+6
+00:00:34,000 --> 00:00:40,000
+And when something lands, you're told.
+
+7
+00:00:40,000 --> 00:00:45,000
+It's already read, already written up, and waiting in bold.
+
+8
+00:00:45,000 --> 00:00:52,000
+Every claim carries its source — not in a footnote, but where the claim is made.
+
+9
+00:00:52,000 --> 00:01:00,000
+Official. Verified. Community. Unverified. A claim with one source is never dressed up as settled fact.
+
+10
+00:01:00,000 --> 00:01:06,000
+Readability is checked too — not just whether it's true, but whether it lands.
+
+11
+00:01:06,000 --> 00:01:11,000
+Terms and concepts connect to what you already hold.
+
+12
+00:01:11,000 --> 00:01:16,000
+And what you don't know yet surfaces as the next question.
+
+13
+00:01:16,000 --> 00:01:22,000
+Then time passes. And this is the part nothing else does.
+
+14
+00:01:22,000 --> 00:01:29,000
+A claim you published in May stops being true. Nobody files a bug against a sentence.
+
+15
+00:01:29,000 --> 00:01:35,000
+The loop runs. Every change is scored for risk before anything moves.
+
+16
+00:01:35,000 --> 00:01:39,000
+Most are safe — so they apply themselves.
+
+17
+00:01:39,000 --> 00:01:44,000
+This one isn't. So it stops.
+
+18
+00:01:44,000 --> 00:01:50,000
+All of it renders live — Markdown becomes a page on request.
+
+19
+00:01:50,000 --> 00:01:55,000
+The engine is Diginsight SmartDocs — hyperscale, dynamic, multi-source rendering.
+
+20
+00:01:55,000 --> 00:02:00,000
+Own the loop — and the knowledge compounds.

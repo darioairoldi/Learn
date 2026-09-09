@@ -1,0 +1,186 @@
+You are a senior motion-graphics engineer. Build a complete, runnable Remotion project that renders a
+2-minute product film about "Learning Hub", a self-maintaining knowledge base, and "Diginsight SmartDocs",
+the dynamic Markdown renderer that serves it.
+
+## What the product is
+
+Learning Hub turns anything you meet - feeds, papers, conference catalogs, recordings, your own notes - into
+governed Markdown knowledge that is verified, connected, and kept current. Its maintenance loop runs
+Detect -> Assess -> Propose -> Execute behind a metadata-driven risk gate: safe changes apply autonomously,
+risky ones stop and wait for a human. SmartDocs renders that Markdown to HTML at request time and builds its
+navigation at runtime, so there is no build step and no static output - a file that lands is live on the next
+request.
+
+## Hard constraints - these override every other instruction
+
+1. The screenshots are the ONLY source of truth about what the product looks like. Never invent a screen,
+   never restyle one, never re-tint the product's blue.
+2. Any overlay that introduces UI not present in the product MUST display a `CONCEPT` pill: 12px, uppercase,
+   letter-spaced, white on 70% black, rounded, pinned to the top-right of the panel, visible for the entire
+   beat. The overlays requiring it are named below. Do not add it to the others.
+3. Never state or imply that the system monitors continuously or alerts on a schedule. The narration says
+   "the loop runs". Do not paraphrase this line.
+4. All on-screen words come from the TEXT column of the script. Invent no additional copy.
+5. Every text element must clear 4.5:1 contrast against the brightest pixel behind it. The captures are a
+   light UI. Apply a 30% navy scrim behind any capture that carries text.
+6. No element may move faster than one overlay at a time. Captures scale at most 1.08x across a whole beat.
+7. Autonomy is the DEFAULT, not the exception. In `RiskRoute` the green autonomous lane must fire first and
+   read as the normal case; the red human lane lights afterwards, for one higher-impact change. Never render
+   this film so that every change appears to wait for approval - that inverts the product's design.
+
+## Technical target
+
+- Remotion, TypeScript, React. Composition id `learning-hub-features`.
+- 1920x1080, 30fps, durationInFrames 3600 (exactly 120s).
+- Assets are served from `public/`. Reference them with `staticFile()`.
+- No network calls, no runtime asset generation, no random values. Every animation is a pure function of
+  the frame number so renders are reproducible.
+- Prefer `spring()` and `interpolate()` with explicit `extrapolateLeft/Right: "clamp"`.
+
+## Assets in `public/` - use these exact filenames
+
+- `001.01-learn-site-cropped.png` - the live site; a status bar reads "Total: 1,133 articles"
+- `001.03d-links-validation-correction.png` - THE SOURCE CATALOG. A table of newsletter and feed sources,
+  each row carrying a name/link, a description, a star rating, and a status cell such as "Daily updates /
+  RSS available". This proves sources are identified and gathered - it is a GATHER asset, not a link-repair
+  asset. Do not treat it as an error-correction screen.
+- `05-events-ingestion.png` - 5-column pipeline: Discover, Prioritize, Analyze, Develop, Live Hub. Its job in
+  the film is to show that events are ingested to INTERCEPT NEW CONTENT the moment it becomes available -
+  which is what causes the notification in the next beat.
+- `001.02-conference-scraping-cropped.png` - a Build 2026 keynote article; sidebar shows a session list and
+  a footer counter reading "General And Keynotes: 38 articles"
+- `001.03-new-articles.png` - sidebar with one entry rendered in bold
+- `001.03b-source-identification.png` - an article where the "Source:" line, ending in an "[Official]"
+  marker, sits DIRECTLY BENEATH the paragraph it supports. The point of this asset is PLACEMENT: attribution
+  lives next to the claim, not in a footer. Your overlay must make that adjacency visible.
+- `001.03a-validated-references.png` - a "Published references" list, each entry classified
+- `001.05-readability-understandability-check.png` - a concept article with an in-content "Table of contents"
+  block and highlighted claims; evidence that READABILITY was validated and the content highlighted
+- `001.03c-terms-and-concepts-highlighting.png` - an article with yellow-highlighted key terms. The final
+  highlighted bullet reads "Gaps made visible - what you do not know surfaces as the next question worth
+  asking." The term sweep MUST finish on that bullet; the film's gap claim is proved by the product's own
+  words, so do not cover it with typography.
+- `001.04-notifications.png` - the notification panel, showing "0 total" and "There are no notifications
+  available." Notifications fire WHEN NEW CONTENT IS DISCOVERED. This is the channel that connects the
+  ingestion pipeline to the article appearing in bold - treat it as a discovery signal, not a decay alarm.
+- `02-autonomous actions.png` - Detect / Assess / Propose / metadata risk gate, then TWO routes: a THICK
+  GREEN "autonomous execution" lane labelled as the frequent default route, and a THINNER RED "synchronous
+  human interaction" lane for high-impact, low-confidence or strategic changes. The point of this asset is
+  that CHANGE-RISK ANALYSIS TAKES THE DECISION. Autonomy is the default; the human gate is the exception.
+  Do not animate it as though everything stops for approval.
+- `001.01-learning-hub-architecture.v1.png` - three stacked bands with coloured loop arrows
+- `03. diginsight smartdocs-cropped.png` - the public diginsight/smartdocs repository, cropped to the MAIN
+  COLUMN only. It shows "diginsight / smartdocs  Public" and the README line "diginsight smartdocs provides
+  hyper scale, dynamic, multisource markdown rendering" - this is the rendering ENGINE, and it is a separate
+  open-source project, not part of the Hub. The GitHub About sidebar was deliberately cropped away because it
+  exposed a non-production host name; do not reinstate it from the uncropped original.
+
+Before writing the composition, inspect each image's real dimensions and derive overlay coordinates as
+fractions of the image box, not as hardcoded pixels. Overlays MUST land on the real control they annotate.
+
+## Design tokens
+
+navy #0F1B33 (field) | teal #2DD4BF (motion, connection) | magenta #E8447F (PE loop)
+green #3FA45B (context loop, resolved) | amber #F5A524 (attention, new, the approval card)
+grey #8A93A3 (stale only)
+
+Colour grammar, never broken: amber = alive or needs you. grey = stale. teal = connected. green = resolved.
+Sample the product blue from the top bar of `001.03-new-articles.png`; never approximate it.
+
+Typography: one sans family, weights 400 and 600, sentence case. TEXT overlays 44px teal on navy, except
+"awaiting your approval" which is amber and is the only amber text in the film. Animate opacity plus a 6px
+upward rise over 12 frames.
+
+## Overlay components to implement
+
+Real UI - no CONCEPT pill:
+- `CounterRoll` - counts the status-bar total up to 1,133 and settles with a 2px scale overshoot.
+- `CatalogPopulate` - reveals the source-catalog rows top-to-bottom, 200ms apart; each row's star rating
+  fills left-to-right and its status cell resolves to its final text.
+- `PipelineReveal` - wipes the 5 columns in left-to-right, 0.35s stagger, arrow drawing after each.
+- `SidebarFill` - reveals sidebar rows in sequence; the footer counter ticks toward 38.
+- `NewArticleBold` - a row slides in at the top of the list, bold, with a 3px amber left rule; the weight
+  relaxes to normal after 1.5s while the rule stays.
+- `InlineSourceAnchor` - draws a thin teal connector from the claim paragraph down to the "Source:" line
+  beneath it, then scales the "[Official]" marker from 0.8 to 1.0. The connector is a film annotation: keep
+  it thin, teal and geometric so it can never be mistaken for a product control.
+- `ReferenceCascade` - underlines each reference left-to-right, then pops its classification chip, 180ms apart.
+- `TocReveal` - reveals the in-content table-of-contents entries top-to-bottom, 120ms apart, then fades up the
+  page's highlighted claims together.
+- `TermSweep` - paints the existing yellow highlights on left-to-right in reading order, finishing on the
+  "Gaps made visible" bullet and holding there.
+- `NotificationFill` - the bell badge counts 0 -> 1 -> 3, the panel header changes "0 total" to "3 total",
+  and three rows slide in 200ms apart reading exactly:
+    Discovered - Build 2026 catalog added 47 sessions                  2h
+    Matched    - 6 of them hit your declared interests                 2h
+    Ready      - "KEY01: Microsoft Build opening keynote" - analysed   1h
+  These deliberately retell the pipeline diagram's columns. Do not substitute maintenance or staleness rows.
+- `RiskRoute` - the most important component in the film. In order: reveal Detect, then Assess, then Propose;
+  the risk gate scores the change; the THICK GREEN autonomous lane fires fast and confidently; then a second,
+  higher-impact change arrives, the THINNER RED human lane lights, and EVERYTHING FREEZES. The green route
+  must visibly fire BEFORE the red route lights, and must look like the normal case. Getting this order wrong
+  inverts the product's design.
+- `BandsBuild` - builds the three architecture bands bottom-to-top, then lights the magenta, green and amber
+  loop arrows in that order.
+
+CONCEPT-tagged - pill required. There is exactly ONE. Do not add a second, and do not put a pill on any
+overlay above - in particular NOT on `NotificationFill`, whose panel and trigger are both real:
+- `ValidationChip` - a chip in the EXISTING bottom-right status strip, beside the word count. Shows
+  "Validated - 3 days ago" in green, then flips to "Newer source available" in amber.
+
+## The script - implement exactly these timings
+
+| Time | VO | TEXT | ASSET · FX |
+|---|---|---|---|
+| 0:00–0:04 | *(silence)* | — | Live site fades up from navy · `counter-roll` |
+| 0:04–0:10 | "Eleven hundred articles. None of them left to rot." | **Learning Hub** | Live site, slow 1.08× push-in |
+| 0:10–0:17 | "It starts wherever you decide — the feeds and channels you actually trust." | *gather · any source, any medium* | Source catalog · `catalog-populate` |
+| 0:17–0:23 | "Catalogued, checked, and rated for what they're worth to *you*." | — | Source catalog, stars filling |
+| 0:23–0:29 | "Then it ingests events, catching new material the moment it appears." | — | Events pipeline · `pipeline-reveal` |
+| 0:29–0:34 | "Thirty-eight sessions from one conference track. None written by hand." | — | Build session · `sidebar-fill`, then status bar isolated |
+| 0:34–0:40 | "And when something lands, you're told." | *keep · sourced and classified* | Notifications · `notification-fill` |
+| 0:40–0:45 | "It's already read, already written up, and waiting in bold." | — | New-articles capture · `new-article-bold` |
+| 0:45–0:52 | "Every claim carries its source — not in a footnote, but where the claim is made." | — | Source-identification · `inline-source-anchor` |
+| 0:52–1:00 | "Official. Verified. Community. Unverified. A claim with one source is never dressed up as settled fact." | *📘 📗 📒 📕* | References capture · `reference-cascade` |
+| 1:00–1:06 | "Readability is checked too — not just whether it's true, but whether it lands." | *enrich · developed, not stored* | Concept article · `toc-reveal` |
+| 1:06–1:11 | "Terms and concepts connect to what you already hold." | — | Highlighting capture · `term-sweep` |
+| 1:11–1:16 | "And what you don't know yet surfaces as the next question." | — | Push-in on the *Gaps made visible* highlight |
+| 1:16–1:22 | "Then time passes. And this is the part nothing else does." | — | Cut to black for 6 frames, then the article again |
+| 1:22–1:29 | "A claim you published in May stops being true. Nobody files a bug against a sentence." | — | `validation-chip` flips to ⚠ |
+| 1:29–1:35 | "The loop runs. Every change is scored for risk before anything moves." | — | Risk diagram · `risk-route` reveals Detect → Assess → Propose |
+| 1:35–1:39 | "Most are safe — so they apply themselves." | *most changes · autonomous* | **Green route fires**, thick and fast |
+| 1:39–1:44 | "This one isn't. So it stops." *(then hold to 1:44, music out)* | **awaiting your approval** *(amber)* | **Red route lights**, everything freezes at 1:42 |
+| 1:44–1:50 | "All of it renders live — Markdown becomes a page on request." | *no build step · live on the next request* | Architecture · `bands-build` |
+| 1:50–1:55 | "The engine is Diginsight SmartDocs — hyperscale, dynamic, multi-source rendering." | *open source · not ours to own* | SmartDocs repository, cropped |
+| 1:55–2:00 | "Own the loop — and the knowledge compounds." | **Your sources. Your rules.** → **Learning Hub** + URL | End card |
+
+Convert each row to a Sequence with `from` and `durationInFrames` computed from the timecodes at 30fps.
+Cross-dissolve 12 frames within an act; hard-cut between acts. At 1:16 insert a 6-frame cut to black.
+At 1:42 hold the frozen red-route gate for a full 2 seconds with no motion anywhere in the composition.
+
+## Deliverables
+
+1. A complete file tree with every file's full contents:
+   - package.json, tsconfig.json, remotion.config.ts
+   - src/Root.tsx, src/Video.tsx
+   - src/scenes/ - one component per act
+   - src/overlays/ - one component per overlay above
+   - src/theme.ts - the tokens
+   - src/script.ts - the script as typed data, so timings are edited in one place
+2. `captions.srt` generated from the VO column, timed to the same table.
+3. A README with: install commands, the preview command, the render command, and a table mapping each act to
+   its file so a timing fix is a one-line edit.
+
+## Definition of done
+
+- `npx remotion render learning-hub-features out/learning-hub-features.v1.mp4` produces a 120.0s file.
+- Two renders of the same commit produce identical frames — no randomness anywhere in the composition.
+- Every CONCEPT-tagged overlay shows its pill for its whole beat.
+- No text element fails 4.5:1.
+- No frame contains browser chrome, a bookmarks bar, a taskbar or an address bar.
+
+## Output format
+
+First, a 5-line plan. Then the complete file tree with contents. Then the commands to run. Finally, a
+self-review table checking your own output against each of the seven hard constraints, marking pass or fail and
+fixing anything that fails before you finish.

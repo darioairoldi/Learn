@@ -1,0 +1,16 @@
+# Uncropped source captures — MUST NOT be committed to the public repository.
+#
+# These three frames carry a non-production host name in the address bar, a personal
+# bookmarks bar, a window title and the OS taskbar. The GitHub capture additionally shows
+# a non-production host INSIDE the page, in the repository About sidebar.
+#
+# The safe derivatives are the *-cropped.png files beside them, which are committed and are
+# the only versions the films reference. Full crop boxes and the material removed are recorded
+# in `01-creation-prompt.internal.md` in the private peer repository; the originals themselves
+# are preserved there under `_internal/`.
+#
+# Governed by .github/instructions/content-classification.instructions.md
+
+001.01-learn-site.png
+001.02-conference-scraping.png
+03. diginsight smartdocs.png
