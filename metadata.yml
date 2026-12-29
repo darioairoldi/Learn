@@ -1,0 +1,9 @@
+schema: smartdocs-metadata/v1
+space:
+  id: learn
+  route-base: /learn
+  allow-gpt-bot: true
+  title: Learning Hub
+  icon: "💡"
+  repository-url: https://github.com/darioairoldi/Learn
+  default-theme: cosmo
