@@ -1,0 +1,4 @@
+schema: smartdocs-metadata/v1
+label: "Cloud platform and data"
+icon: "bi-cloud"
+order: 3

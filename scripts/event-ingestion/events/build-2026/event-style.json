@@ -1,0 +1,11 @@
+{
+  "caption": "BUILD 2026",
+  "background": "#000000",
+  "foreground": "#00e5e5",
+  "secondary": "#bebebe",
+  "palette": ["#5bc500", "#00a4ef", "#f25022", "#ffb900", "#e81123", "#8661c5", "#00b7c3", "#0078d4"],
+  "pattern": "mosaic",
+  "titleFont": "Consolas",
+  "speakerFont": "Segoe UI",
+  "seed": 20260612
+}

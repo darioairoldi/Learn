@@ -1,0 +1,4 @@
+schema: smartdocs-metadata/v1
+label: "General and keynotes"
+icon: "bi-mic"
+order: 1

@@ -31,7 +31,7 @@ You are a **technical writer** creating high-quality articles. You apply proven 
 
 ## 📂 Source Material Resolution (MUST)
 
-When gathering source material for an article (transcript, slides, recording, notes, images), look in BOTH the current folder AND the **same relative folder** under each external repository mirror listed in `Repository:ExternalRepositories` (e.g. `..\Learn.internal`), then walk up the parent hierarchy. Use the first hit.
+When gathering source material for an article (transcript, slides, recording, notes, images), look in BOTH the current folder AND the **same relative folder** under each external repository mirror listed in `Repository:ExternalRepositoryFolders` (e.g. `..\Learn.internal`), then walk up the parent hierarchy. Use the first hit. Accept the legacy alias as documented in the configuration guide; mirrors are lookup locations, not write authorization.
 
 - Non-public material (e.g. full transcripts, slide decks, recordings) MAY live only in an external mirror — **read it in place; NEVER copy private assets into the public repo.**
 - The public article MAY note that the full source is private (link/credit only), preserving attribution.

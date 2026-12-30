@@ -5,6 +5,7 @@
 **Watch on-demand:** <https://build.microsoft.com/en-US/sessions/KEY01>
 
 ![Microsoft Build opening keynote](images/001.01-session-title.png)
+
 ---
 
 ## Speakers

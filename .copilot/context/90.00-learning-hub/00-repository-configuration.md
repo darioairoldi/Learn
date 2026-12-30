@@ -1,8 +1,6 @@
 ---
 title: "Repository Configuration (appsettings.json) and External Material Resolution"
 description: "Defines the .NET-style layered appsettings.json configuration model for Learning Hub — environment + folder-depth + internal/external + non-versioned user precedence — and how non-public session material (video, slides, transcripts) in an external repository mirror is resolved automatically"
-version: "1.1.1"
-last_updated: "2026-07-20"
 domain: "learning-hub"
 goal: "Codify a deterministic, .NET-analogous configuration layering so private/non-shareable material can live in an external repository mirror and be resolved automatically without polluting the public repo"
 scope:
@@ -12,7 +10,7 @@ scope:
     - "Non-versioned user overrides (appsettings.user.json) — git-ignored, highest file layer"
     - "Folder-depth precedence (inner overrides outer; repo root is base)"
     - "Internal/external repository precedence (external mirror overrides internal)"
-    - "Repository:ExternalRepositories setting (path + description objects) and defaults"
+    - "Repository:ExternalRepositoryFolders setting (path + description objects) and legacy compatibility"
     - "External material resolution (transcript/video/slides) by mirrored relative path"
   excludes:
     - "Folder naming conventions (see 06-folder-organization-and-navigation.md)"
@@ -21,7 +19,7 @@ scope:
 boundaries:
   - "MUST treat the public repo (Learn) as the base layer and never require private values to live in it"
   - "MUST NOT copy non-public material into the public repo — resolve it in place from the external mirror"
-  - "MUST resolve ExternalRepositories from the root appsettings chain only (no recursive bootstrap)"
+  - "MUST resolve ExternalRepositoryFolders from the root appsettings chain only (no recursive bootstrap)"
 rationales:
   - "A .NET-style layering is familiar, deterministic, and supports per-folder overrides"
   - "An external mirror keeps non-shareable assets out of the public repo while still automatable"
@@ -74,7 +72,7 @@ finally:
 
 **Resulting precedence within one folder level** (low → high): committed-generic < committed-env < **user-generic < user-env** (`appsettings.user*.json`). The user files always override their committed counterparts at the same level. **Folder depth dominates** all file kinds: a deeper-folder value overrides any shallower-folder value (including a shallower-folder user override). Environment variables win overall.
 
-`<external>` iterates every entry in `Repository:ExternalRepositories` (later entries override earlier). Each external root is expected to **mirror the public repo's relative folder layout**.
+`<external>` iterates every entry in `Repository:ExternalRepositoryFolders` (later entries override earlier). Each external root is expected to **mirror the public repo's relative folder layout**.
 
 ## Non-versioned user overrides (`appsettings.user.json`)
 
@@ -89,7 +87,7 @@ Like Markdown content, `appsettings*.json` files are **versioned** in Git — ex
 // Learn/appsettings.user.json  (git-ignored — personal override, NOT committed)
 {
   "Repository": {
-    "ExternalRepositories": [
+    "ExternalRepositoryFolders": [
       { "path": "D:\\private\\Learn.internal", "description": "my local internal mirror" }
     ]
   }
@@ -104,7 +102,7 @@ Lists the external repository mirrors that hold non-public material and override
 // Learn/appsettings.json (repository root — committed/base layer)
 {
   "Repository": {
-    "ExternalRepositories": [
+    "ExternalRepositoryFolders": [
       {
         "path": "..\\Learn.internal",        // sibling internal repo (relative to repo root)
         "description": "internal repository"
@@ -118,7 +116,7 @@ Lists the external repository mirrors that hold non-public material and override
 // Learn/appsettings.user.json (git-ignored — personal, machine-specific)
 {
   "Repository": {
-    "ExternalRepositories": [
+    "ExternalRepositoryFolders": [
       {
         "path": "%USERPROFILE%\\OneDrive\\Learn", // path differs per machine; %USERPROFILE% is expanded
         "description": "Personal repository"
@@ -128,7 +126,7 @@ Lists the external repository mirrors that hold non-public material and override
 }
 ```
 
-**List composition (union, NOT index-merge):** `Repository:ExternalRepositories` entries from all layers are **concatenated** into one list (committed first, then user/external), de-duplicated by resolved `path`. The committed `appsettings.json` holds shared mirrors (the internal repo); personal, machine-specific mirrors (the OneDrive “Personal repository”) go in the git-ignored `appsettings.user.json`. So the effective list above is `[..\Learn.internal, %USERPROFILE%\OneDrive\Learn]`. (This intentionally differs from .NET's default array-by-index merge, which would otherwise overwrite the internal entry.)
+**List composition (union, NOT index-merge):** `Repository:ExternalRepositoryFolders` entries from all layers are **concatenated** into one list (committed first, then user/external), de-duplicated by resolved `path`. The committed `appsettings.json` holds shared mirrors (the internal repo); personal, machine-specific mirrors (the OneDrive “Personal repository”) go in the git-ignored `appsettings.user.json`. So the effective list above is `[..\Learn.internal, %USERPROFILE%\OneDrive\Learn]`. (This intentionally differs from .NET's default array-by-index merge, which would otherwise overwrite the internal entry.)
 
 **Defaults** (when the setting is absent everywhere): a single entry `..\Learn.internal` (“internal repository”).
 
@@ -138,7 +136,15 @@ Lists the external repository mirrors that hold non-public material and override
 - `%USERPROFILE%` (and other environment variables) MUST be expanded before use; `<user>` is never a literal.
 - The external-repositories list itself is **bootstrap config**: resolve it from the root `appsettings.json` chain (root committed → root env → root user → env vars). Do not recurse into per-folder files to discover mirrors.
 - Resolution order across the composed list is committed entries first, then user entries; later entries override earlier on key conflicts during material lookup.
-- Missing external roots are skipped silently (a mirror is optional).
+- Missing lookup mirrors are optional; report their unavailability when it affects source coverage. A missing authorized write peer is a fatal ingestion error, not an optional mirror.
+
+### Canonical key migration and private writes
+
+`Repository:ExternalRepositoryFolders` is canonical. `Repository:ExternalRepositories` remains a read-compatible alias. In every root provider, normalize paths before comparing the two keys: matching entries count once, while conflicting paths, order, or descriptions MUST fail with a migration error. Root environment variables `Repository__ExternalRepositoryFolders` and `Repository__ExternalRepositories` accept JSON lists of the same objects. Lists still compose by union; later duplicates retain the later entry.
+
+Keep identical canonical and legacy lists in the committed root configuration while unchanged consumers migrate. The [ingestion resolver](../../../scripts/event-ingestion/repository-roots.ps1) implements this bootstrap contract. Per-folder configuration does not discover new mirrors.
+
+Lookup settings NEVER authorize writes. Only `internal_peer` in the public `repository.metadata.yml` identifies the write destination, resolved through its declared environment variable or default relative path. Ingestion MUST verify the peer's own private declaration and matching repository identity, physical non-linked paths, separate non-nested roots, and write access before downloading or creating public event output. `-DryRun` performs read-only checks and creates no probe. Existing private assets are read in place; new ones go under `_internal/` in the authorized peer. Never expose private paths or asset links in public recaps.
 
 ## External material resolution
 
@@ -167,5 +173,12 @@ Processing `02.00-events/202606-build-2026/01-general-and-keynotes/key01-microso
 
 ## Version history
 
+- **v1.2.0** (2026-11-22): Canonical mirror-key migration, explicit compatibility checks, and authorization separate from lookup.
 - **v1.1.0** (2026-06-14): Added non-versioned `appsettings.user.json` (and `appsettings.{environment}.user.json`) override layer — git-ignored, highest-precedence file layer within a folder level; updated model table and load order.
 - **v1.0.0** (2026-06-14): Initial version — layered appsettings model (folder depth + environment + internal/external + env vars), `Repository:ExternalRepositories` setting (path + description objects) with defaults, and external material resolution by mirrored relative path.
+
+<!--
+context_metadata:
+  version: "1.2.0"
+  last_updated: "2026-11-22"
+-->

@@ -1,0 +1,11 @@
+{
+  "caption": "IGNITE 2026",
+  "background": "#03043a",
+  "foreground": "#f1f4ff",
+  "secondary": "#b8c6ee",
+  "palette": ["#8b80ff", "#39d4dc", "#dd84f0"],
+  "pattern": "orbits",
+  "titleFont": "Segoe UI",
+  "speakerFont": "Segoe UI",
+  "seed": 20261117
+}

@@ -1,0 +1,22 @@
+schema: smartdocs-metadata/v1
+space:
+  title: Learning Hub
+  icon: "💡"
+  default-theme: cosmo
+  repository-url: https://github.com/darioairoldi/Learn
+repository:
+  id: darioairoldi/Learn
+  visibility: public
+  internal_peer:
+    id: darioairoldi/Learn.internal
+    path_env: LEARN_INTERNAL_FOLDER
+    default_relative_path: "../Learn.internal"
+    mirror_strategy: path-parallel
+    suffix: ".internal.md"
+    on_missing: fail-closed
+    alias_registry: "_aliases/{environment}.aliases.internal.md"
+  deliberately_public:
+    - "The internal peer repository name itself (darioairoldi/Learn.internal)"
+    - "Product, service and framework names discussed in learning articles"
+    - "Secret NAMES as referenced in workflows, never their values"
+    - "Public error codes and identifiers reproduced for diagnosis"

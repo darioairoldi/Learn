@@ -1,0 +1,21 @@
+{
+  "id": "ignite-2026",
+  "title": "Microsoft Ignite 2026 — session recaps",
+  "introduction": "Explore a bounded sample of Ignite's sessions through locally linked, evidence-based recaps. Each page distinguishes transcript evidence from organizer-page information.",
+  "dates": "November 17–20, 2026",
+  "adapter": "ignite",
+  "output": "02.00-events/202611-ignite-2026",
+  "locale": "en-US",
+  "timeZone": "America/Los_Angeles",
+  "seed": "https://ignite.microsoft.com/en-US/sessions/1787856726055001EpP1-1789751960282001d6eI",
+  "detailOnly": true,
+  "discoveryLimit": 3,
+  "accessReviewed": true,
+  "accessReview": "2026-11-22: public detail HTML and robots Allow / verified; page metadata only. General Microsoft terms do not establish permission to archive caption/deck documents, so assetsPermitted remains false.",
+  "assetsPermitted": false,
+  "allowedHosts": ["ignite.microsoft.com", "medius.microsoft.com"],
+  "categories": [
+    {"path": "01-general-and-keynotes", "label": "General and keynotes", "icon": "bi-mic", "order": 1, "match": "Keynote", "codeMatch": "^KEY"},
+    {"path": "02-technical-sessions", "label": "Technical sessions", "icon": "bi-code-slash", "order": 2, "match": ".", "codeMatch": "."}
+  ]
+}

@@ -1,0 +1,4 @@
+schema: smartdocs-metadata/v1
+label: "Agents and apps"
+icon: "bi-robot"
+order: 2

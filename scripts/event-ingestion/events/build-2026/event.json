@@ -1,0 +1,19 @@
+{
+  "id": "build-2026",
+  "title": "Microsoft Build 2026 — session recaps",
+  "introduction": "Explore evidence-based developer session recaps from Microsoft Build.",
+  "dates": "June 2–3, 2026",
+  "adapter": "build",
+  "output": "02.00-events/202606-build-2026",
+  "locale": "en-US",
+  "timeZone": "America/Los_Angeles",
+  "seed": "https://build.microsoft.com/en-US/sessions/",
+  "discoveryLimit": 25,
+  "accessReviewed": false,
+  "assetsPermitted": false,
+  "allowedHosts": ["build.microsoft.com", "api-v2.build.microsoft.com", "medius.microsoft.com"],
+  "categories": [
+    {"path": "01-general-and-keynotes", "label": "General and keynotes", "icon": "bi-mic", "order": 1, "match": "Keynote", "codeMatch": "^KEY"},
+    {"path": "02-technical-sessions", "label": "Technical sessions", "icon": "bi-code-slash", "order": 2, "match": ".", "codeMatch": "."}
+  ]
+}
