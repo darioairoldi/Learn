@@ -1,18 +1,28 @@
 schema: smartdocs-metadata/v1
 space:
+  id: learn
+  route-base: /learn
+  allow-gpt-bot: true
   title: Learning Hub
   icon: "💡"
-  default-theme: cosmo
   repository-url: https://github.com/darioairoldi/Learn
+  default-theme: cosmo
+
+# Classify and split public documents before publishing. Missing or unknown visibility
+# is treated as public; changing visibility does not reclassify existing documents.
+# See .github/instructions/content-classification.instructions.md.
 repository:
   id: darioairoldi/Learn
   visibility: public
   internal_peer:
     id: darioairoldi/Learn.internal
+    # The environment variable overrides the sibling checkout location.
     path_env: LEARN_INTERNAL_FOLDER
     default_relative_path: "../Learn.internal"
+    # A companion keeps the same repository-relative path, replacing the .md suffix.
     mirror_strategy: path-parallel
     suffix: ".internal.md"
+    # A failed read is not proof of a missing companion. Never overwrite it on that basis.
     on_missing: fail-closed
     alias_registry: "_aliases/{environment}.aliases.internal.md"
   deliberately_public:
